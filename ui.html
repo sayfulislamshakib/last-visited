@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: var(--figma-color-bg, #ffffff);
@@ -9,7 +13,6 @@
       --bg-hover: var(--figma-color-bg-hover, #ececec);
       --bg-pressed: var(--figma-color-bg-pressed, #e2e2e2);
       --bg-brand: var(--figma-color-bg-brand, #0d99ff);
-      --bg-brand-hover: var(--figma-color-bg-brand-hover, #007be5);
       --bg-brand-tertiary: var(--figma-color-bg-brand-tertiary, rgba(13, 153, 255, 0.12));
       --text: var(--figma-color-text, #1e1e1e);
       --text-secondary: var(--figma-color-text-secondary, #6b6b6b);
@@ -28,17 +31,33 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       height: 100%;
       width: 100%;
       overflow: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 11px;
       line-height: 16px;
       user-select: none;
       -webkit-font-smoothing: antialiased;
+    }
+
+    body:focus {
+      outline: none;
+    }
+
+    #focus-sink {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: none;
     }
 
     button {
@@ -115,24 +134,44 @@
     }
 
     .hero-btn {
+      position: relative;
       width: 100%;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: var(--bg-brand);
-      color: var(--text-onbrand);
+      gap: 8px;
+      color: var(--text);
       text-align: left;
-      transition: background 120ms ease, transform 80ms ease;
+      transition: transform 80ms ease;
     }
 
-    .hero-btn:not(:disabled):hover {
-      background: var(--bg-brand-hover);
+    .hero-btn > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-btn::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 8px;
+      background: var(--bg-hover);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 120ms ease, background 120ms ease;
+    }
+
+    .hero-btn:not(:disabled):hover::before {
+      opacity: 1;
     }
 
     .hero-btn:not(:disabled):active {
       transform: scale(0.99);
+    }
+
+    .hero-btn:not(:disabled):active::before {
+      background: var(--bg-pressed);
+      opacity: 1;
     }
 
     .hero-btn:disabled {
@@ -146,11 +185,16 @@
       width: 26px;
       height: 26px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--bg-hover);
+      color: var(--icon);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .hero-btn:not(:disabled):hover .hero-icon {
+      background: var(--bg-pressed);
     }
 
     .hero-btn:disabled .hero-icon {
@@ -167,7 +211,7 @@
       display: block;
       font-size: 10px;
       font-weight: 500;
-      opacity: 0.85;
+      color: var(--text-secondary);
       line-height: 13px;
     }
 
@@ -182,14 +226,15 @@
     }
 
     .kbd {
-      font-size: 9px;
-      font-weight: 600;
-      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 5px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      color: var(--text-onbrand);
+      background: var(--bg-hover);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
       flex-shrink: 0;
-      letter-spacing: 0.2px;
     }
 
     .hero-btn:disabled .kbd {
@@ -207,15 +252,6 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 2px 5px;
-    }
-
-    .pinned-badge {
-      font-size: 9px;
-      font-weight: 600;
-      padding: 1px 5px;
-      border-radius: 99px;
-      background: var(--bg-brand-tertiary);
-      color: var(--text-brand);
     }
 
     .pinned-grid {
@@ -252,8 +288,7 @@
       height: 100%;
       display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 0 6px;
+      padding: 0 7px;
       text-align: left;
     }
 
@@ -281,18 +316,6 @@
     .pin-slot.active .pin-slot-name {
       color: var(--text-brand);
       font-weight: 600;
-    }
-
-    .pin-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--text-tertiary);
-      flex-shrink: 0;
-    }
-
-    .pin-slot.active .pin-dot {
-      background: var(--bg-brand);
     }
 
     .pin-slot-remove {
@@ -335,42 +358,6 @@
       color: var(--text-tertiary);
     }
 
-    /* Current Page Indicator */
-    .current-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin: 0 10px 7px;
-      padding: 4px 5px 4px 8px;
-      border-radius: var(--radius);
-      background: var(--bg-secondary);
-      flex-shrink: 0;
-    }
-
-    .current-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--bg-brand);
-      flex-shrink: 0;
-    }
-
-    .current-label {
-      color: var(--text-tertiary);
-      font-size: 10px;
-      flex-shrink: 0;
-    }
-
-    .current-name {
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-      min-width: 0;
-    }
-
     .pin-icon-btn {
       width: 22px;
       height: 22px;
@@ -403,9 +390,7 @@
 
     .section-title {
       font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
+      font-weight: 500;
       color: var(--text-tertiary);
     }
 
@@ -527,11 +512,11 @@
       flex-shrink: 0;
     }
 
-    /* Compact / Mini Bar Mode (210x40) */
+    /* Compact / Mini Bar Mode (210x48) */
     .mini-bar {
       display: none;
       align-items: center;
-      height: 100%;
+      height: 48px;
       padding: 0 5px;
       gap: 3px;
     }
@@ -583,6 +568,16 @@
       text-overflow: ellipsis;
     }
 
+    body.unfocused .kbd {
+      opacity: 0.45;
+    }
+
+    body.switching .hero-btn,
+    body.switching .mini-last-btn {
+      opacity: 0.7;
+      cursor: progress;
+    }
+
     body.loading .app,
     body.loading .mini-bar,
     body.compact .app {
@@ -594,19 +589,23 @@
     }
   </style>
 </head>
-<body class="loading">
+
+<body class="loading" tabindex="-1">
+  <button id="focus-sink" type="button" tabindex="-1" autofocus aria-hidden="true"></button>
   <!-- Full View -->
   <div class="app">
     <div class="toolbar">
       <div class="nav-group">
         <button id="btn-back" class="icon-btn" title="Back (Alt + Left)" aria-label="Go Back" disabled>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </button>
         <button id="btn-forward" class="icon-btn" title="Forward (Alt + Right)" aria-label="Go Forward" disabled>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
           </svg>
         </button>
         <span id="history-meta" class="toolbar-meta"></span>
@@ -614,7 +613,8 @@
 
       <button id="btn-compact" class="icon-btn" title="Mini bar mode (M)" aria-label="Switch to mini bar">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-          <path d="M3 10.5H13M5.5 6.5L8 9L10.5 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 5.5H13M5.5 9.5L8 7L10.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            stroke-linejoin="round" />
         </svg>
       </button>
     </div>
@@ -623,38 +623,39 @@
       <button id="btn-last" class="hero-btn" disabled>
         <span class="hero-icon" aria-hidden="true">
           <svg id="hero-icon-back" width="14" height="14" viewBox="0 0 16 16" fill="none">
-            <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5C13.5 11.6 12.99 12.58 12.2 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5C13.5 11.6 12.99 12.58 12.2 13.2" stroke="currentColor"
+              stroke-width="1.6" stroke-linecap="round" />
           </svg>
           <svg id="hero-icon-pin" width="14" height="14" viewBox="0 0 16 16" fill="none" style="display:none">
-            <path d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z" fill="currentColor"/>
+            <path
+              d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z"
+              fill="currentColor" />
           </svg>
         </span>
         <span class="hero-text">
           <span class="hero-label" id="hero-label">Last visited page</span>
           <span class="hero-page" id="hero-page">No previous page yet</span>
         </span>
-        <span class="kbd">Space</span>
+        <span class="kbd" aria-label="Space">
+          <svg width="10" height="7" viewBox="0 0 16 10" fill="none">
+            <path d="M2 3.5V7.5H14V3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </span>
       </button>
     </div>
 
     <div class="pinned-section">
       <div class="pinned-header">
-        <span class="section-title" id="pinned-title">Pinned Pages (0/2)</span>
-        <span class="pinned-badge" id="pinned-badge" style="display:none">Pair active</span>
+        <span class="section-title" id="pinned-title">0 Pages pinned</span>
       </div>
       <div class="pinned-grid" id="pinned-grid"></div>
     </div>
 
-    <div class="current-bar">
-      <span class="current-dot"></span>
-      <span class="current-label">Now</span>
-      <span class="current-name" id="current-name">Loading...</span>
-      <button id="btn-pin-current" class="pin-icon-btn" title="Pin current page" aria-label="Pin current page" disabled></button>
-    </div>
-
     <div class="section-header">
-      <span class="section-title" id="recent-title">Recent Pages</span>
+      <span class="section-title" id="recent-title">0 Recent pages</span>
       <button id="btn-clear" class="text-btn" disabled>Clear</button>
     </div>
 
@@ -670,27 +671,34 @@
   <div class="mini-bar">
     <button id="mini-back" class="icon-btn" title="Back (Alt + Left)" aria-label="Go Back" disabled>
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-        <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" />
       </svg>
     </button>
     <button id="mini-forward" class="icon-btn" title="Forward (Alt + Right)" aria-label="Go Forward" disabled>
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-        <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" />
       </svg>
     </button>
     <button id="mini-last" class="mini-last-btn" disabled>
       <svg id="mini-icon-back" width="11" height="11" viewBox="0 0 16 16" fill="none" style="flex-shrink:0">
-        <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" />
       </svg>
       <svg id="mini-icon-pin" width="11" height="11" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;display:none">
-        <path d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z" fill="currentColor"/>
+        <path
+          d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z"
+          fill="currentColor" />
       </svg>
       <span class="mini-last-name" id="mini-last-name">No previous page</span>
     </button>
     <button id="mini-expand" class="icon-btn" title="Expand panel (M)" aria-label="Expand panel">
       <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-        <path d="M3 5.5H13M5.5 9.5L8 7L10.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 10.5H13M5.5 6.5L8 9L10.5 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+          stroke-linejoin="round" />
       </svg>
     </button>
   </div>
@@ -702,13 +710,17 @@
     var deferredState = null;
     var pointerResetTimer = null;
     var lastRefreshAt = 0;
+    var isSwitching = false;
+    var navSeq = 0;
+    var pendingNavId = 0;
+    var switchSafetyTimer = null;
 
+    var focusSink = document.getElementById('focus-sink');
     var btnBack = document.getElementById('btn-back');
     var btnForward = document.getElementById('btn-forward');
     var btnCompact = document.getElementById('btn-compact');
     var btnLast = document.getElementById('btn-last');
     var btnClear = document.getElementById('btn-clear');
-    var btnPinCurrent = document.getElementById('btn-pin-current');
 
     var miniBack = document.getElementById('mini-back');
     var miniForward = document.getElementById('mini-forward');
@@ -725,14 +737,46 @@
     var heroLabel = document.getElementById('hero-label');
     var heroPage = document.getElementById('hero-page');
     var pinnedTitle = document.getElementById('pinned-title');
-    var pinnedBadge = document.getElementById('pinned-badge');
     var pinnedGrid = document.getElementById('pinned-grid');
-    var currentName = document.getElementById('current-name');
     var recentTitle = document.getElementById('recent-title');
     var recentList = document.getElementById('recent-list');
 
     function send(msg) {
       parent.postMessage({ pluginMessage: msg }, '*');
+    }
+
+    function clearSwitchingState() {
+      isSwitching = false;
+      pendingNavId = 0;
+      if (switchSafetyTimer) {
+        clearTimeout(switchSafetyTimer);
+        switchSafetyTimer = null;
+      }
+      document.body.classList.remove('switching');
+    }
+
+    function focusPlugin() {
+      window.focus();
+      try {
+        focusSink.focus({ preventScroll: true });
+      } catch (err) {
+        focusSink.focus();
+      }
+    }
+
+    function sendNavigation(msg) {
+      if (!currentState || isSwitching) {
+        return;
+      }
+      isSwitching = true;
+      pendingNavId = ++navSeq;
+      msg.navId = pendingNavId;
+      document.body.classList.add('switching');
+      if (switchSafetyTimer) {
+        clearTimeout(switchSafetyTimer);
+      }
+      switchSafetyTimer = setTimeout(clearSwitchingState, 8000);
+      send(msg);
     }
 
     var PIN_SVG_FILLED = buildPinSvg(true);
@@ -812,8 +856,7 @@
       var pinned = state.pinnedPages || [];
       var currentIsPinned = Boolean(state.currentPage && state.currentPage.isPinned);
 
-      pinnedTitle.textContent = 'Pinned Pages (' + pinned.length + '/2)';
-      pinnedBadge.style.display = pinned.length === 2 ? 'inline-block' : 'none';
+      pinnedTitle.textContent = pinned.length + (pinned.length === 1 ? ' Page pinned' : ' Pages pinned');
 
       var frag = document.createDocumentFragment();
       for (var i = 0; i < 2; i++) {
@@ -831,18 +874,14 @@
               : 'Jump to pinned page "' + pinnedItem.name + '"';
             mainBtn.onclick = function () {
               if (!pinnedItem.isCurrent) {
-                send({ type: 'go-page', pageId: pinnedItem.id });
+                sendNavigation({ type: 'go-page', pageId: pinnedItem.id });
               }
             };
-
-            var dot = document.createElement('span');
-            dot.className = 'pin-dot';
 
             var nameEl = document.createElement('span');
             nameEl.className = 'pin-slot-name';
             nameEl.textContent = pinnedItem.name;
 
-            mainBtn.appendChild(dot);
             mainBtn.appendChild(nameEl);
 
             var removeBtn = document.createElement('button');
@@ -888,7 +927,18 @@
     function render(state) {
       if (!state) return;
 
-      var signature = JSON.stringify(state);
+      var signature = JSON.stringify({
+        compactMode: state.compactMode,
+        currentPage: state.currentPage,
+        lastVisited: state.lastVisited,
+        pinnedPages: state.pinnedPages,
+        pinnedTarget: state.pinnedTarget,
+        backPage: state.backPage,
+        forwardPage: state.forwardPage,
+        historyPosition: state.historyPosition,
+        historyLength: state.historyLength,
+        recentPages: state.recentPages
+      });
       if (signature === lastRenderSignature) {
         currentState = state;
         if (!state.compactMode) {
@@ -902,6 +952,7 @@
         return;
       }
 
+      var prevCompact = currentState ? Boolean(currentState.compactMode) : null;
       lastRenderSignature = signature;
       currentState = state;
 
@@ -917,6 +968,10 @@
       document.body.classList.remove('loading');
       document.body.classList.toggle('compact', isCompact);
 
+      if (prevCompact === null || prevCompact !== isCompact) {
+        focusPlugin();
+      }
+
       // In Mini Bar mode, only update the visible mini bar (skip hidden full-panel DOM rebuilds)
       if (isCompact) {
         miniBack.disabled = !state.backPage;
@@ -929,11 +984,11 @@
         if (isPinnedPair) {
           miniLast.disabled = false;
           miniLastName.textContent = state.pinnedTarget.name;
-          miniLast.title = 'Switch to pinned page "' + state.pinnedTarget.name + '"';
+          miniLast.title = 'Switch to pinned page "' + state.pinnedTarget.name + '" (Space / Enter)';
         } else if (state.lastVisited) {
           miniLast.disabled = false;
           miniLastName.textContent = state.lastVisited.name;
-          miniLast.title = 'Jump to "' + state.lastVisited.name + '"';
+          miniLast.title = 'Jump to "' + state.lastVisited.name + '" (Space / Enter)';
         } else {
           miniLast.disabled = true;
           miniLastName.textContent = 'Switch pages to track';
@@ -952,20 +1007,6 @@
         : '';
 
       var pinnedCount = (state.pinnedPages || []).length;
-      if (state.currentPage) {
-        currentName.textContent = state.currentPage.name;
-        currentName.title = state.currentPage.name;
-        btnPinCurrent.textContent = '';
-        btnPinCurrent.appendChild(createPinSvg(state.currentPage.isPinned));
-        btnPinCurrent.classList.toggle('pinned', Boolean(state.currentPage.isPinned));
-        btnPinCurrent.disabled = !state.currentPage.isPinned && pinnedCount >= 2;
-        btnPinCurrent.title = state.currentPage.isPinned
-          ? 'Unpin "' + state.currentPage.name + '"'
-          : (pinnedCount >= 2 ? 'Max 2 pages pinned' : 'Pin "' + state.currentPage.name + '"');
-      } else {
-        currentName.textContent = 'Unknown page';
-        btnPinCurrent.disabled = true;
-      }
 
       heroIconBack.style.display = isPinnedPair ? 'none' : 'block';
       heroIconPin.style.display = isPinnedPair ? 'block' : 'none';
@@ -991,9 +1032,7 @@
 
       var items = state.recentPages || [];
       btnClear.disabled = items.length === 0;
-      recentTitle.textContent = items.length > 0
-        ? 'Recent Pages (' + items.length + ')'
-        : 'Recent Pages';
+      recentTitle.textContent = items.length + (items.length === 1 ? ' Recent page' : ' Recent pages');
 
       if (items.length === 0) {
         recentList.textContent = '';
@@ -1014,7 +1053,7 @@
           mainBtn.className = 'recent-main';
           mainBtn.title = 'Jump to "' + item.name + '"' + (idx < 9 ? ' (Press ' + (idx + 1) + ')' : '');
           mainBtn.onclick = function () {
-            send({ type: 'go-page', pageId: item.id });
+            sendNavigation({ type: 'go-page', pageId: item.id });
           };
 
           var badge = document.createElement('span');
@@ -1086,43 +1125,41 @@
       }
     }
 
-    btnBack.onclick = function () { send({ type: 'go-back' }); };
-    miniBack.onclick = function () { send({ type: 'go-back' }); };
-    btnForward.onclick = function () { send({ type: 'go-forward' }); };
-    miniForward.onclick = function () { send({ type: 'go-forward' }); };
-    btnLast.onclick = function () { send({ type: 'go-primary' }); };
-    miniLast.onclick = function () { send({ type: 'go-primary' }); };
-    btnClear.onclick = function () { send({ type: 'clear-history' }); };
-
-    btnPinCurrent.onclick = function () {
-      if (currentState && currentState.currentPage) {
-        send({ type: 'toggle-pin', pageId: currentState.currentPage.id });
-      }
-    };
+    btnBack.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-back' }); };
+    miniBack.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-back' }); };
+    btnForward.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-forward' }); };
+    miniForward.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-forward' }); };
+    btnLast.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-primary' }); };
+    miniLast.onclick = function () { focusPlugin(); sendNavigation({ type: 'go-primary' }); };
+    btnClear.onclick = function () { focusPlugin(); send({ type: 'clear-history' }); };
 
     btnCompact.onclick = function () {
-      btnCompact.blur();
+      focusPlugin();
       send({ type: 'toggle-compact' });
+      focusPlugin();
+    setTimeout(focusPlugin, 50);
     };
     miniExpand.onclick = function () {
-      miniExpand.blur();
+      focusPlugin();
       send({ type: 'toggle-compact' });
+      focusPlugin();
+    setTimeout(focusPlugin, 50);
     };
 
-    window.addEventListener('keydown', function (e) {
+    document.addEventListener('keydown', function (e) {
       if (e.metaKey || e.ctrlKey || e.repeat) {
         return;
       }
 
       if ((e.altKey && e.key === 'ArrowLeft') || (!e.altKey && (e.key === '[' || e.key === 'Backspace'))) {
         e.preventDefault();
-        send({ type: 'go-back' });
+        sendNavigation({ type: 'go-back' });
         return;
       }
 
       if ((e.altKey && e.key === 'ArrowRight') || (!e.altKey && e.key === ']')) {
         e.preventDefault();
-        send({ type: 'go-forward' });
+        sendNavigation({ type: 'go-forward' });
         return;
       }
 
@@ -1132,12 +1169,14 @@
         return;
       }
 
-      if (!e.altKey && (e.key === ' ' || e.key === 'Enter')) {
+      var isSpace = e.code === 'Space' || e.key === ' ';
+      if (!e.altKey && (isSpace || e.key === 'Enter')) {
+        var inCompact = Boolean(currentState && currentState.compactMode);
         var active = document.activeElement;
-        var isHiddenOrBody = !active || active === document.body || active.offsetParent === null || active.disabled;
-        if (isHiddenOrBody || active === btnLast || active === miniLast) {
+        var isDefaultFocus = !active || active === document.body || active === focusSink || active.offsetParent === null || active.disabled;
+        if ((isSpace && inCompact) || isDefaultFocus || active === btnLast || active === miniLast) {
           e.preventDefault();
-          send({ type: 'go-primary' });
+          sendNavigation({ type: 'go-primary' });
           return;
         }
       }
@@ -1147,24 +1186,38 @@
           var idx = parseInt(e.key, 10) - 1;
           if (currentState.recentPages[idx]) {
             e.preventDefault();
-            send({ type: 'go-page', pageId: currentState.recentPages[idx].id });
+            sendNavigation({ type: 'go-page', pageId: currentState.recentPages[idx].id });
           }
         }
       }
-    });
+    }, true);
 
-    document.addEventListener('mousedown', function () {
+    document.addEventListener('mousedown', function (e) {
       isPointerDown = true;
       if (pointerResetTimer) {
         clearTimeout(pointerResetTimer);
       }
       pointerResetTimer = setTimeout(releasePointerAndFlush, 500);
+      if (!e.target || !e.target.closest || !e.target.closest('button')) {
+        focusPlugin();
+      }
     }, true);
 
     window.addEventListener('mouseup', releasePointerAndFlush, true);
-    window.addEventListener('blur', releasePointerAndFlush);
-    window.addEventListener('focus', function () { requestRefresh(true); });
-    document.addEventListener('mouseenter', function () { requestRefresh(false); });
+    window.addEventListener('blur', function () {
+      document.body.classList.add('unfocused');
+      releasePointerAndFlush();
+    });
+    window.addEventListener('focus', function () {
+      document.body.classList.remove('unfocused');
+      requestRefresh(true);
+    });
+    document.addEventListener('mouseenter', function () {
+      requestRefresh(false);
+    });
+
+    focusPlugin();
+    setTimeout(focusPlugin, 50);
 
     setInterval(function () {
       if (currentState && !currentState.compactMode) {
@@ -1175,6 +1228,15 @@
     window.onmessage = function (event) {
       var msg = event.data && event.data.pluginMessage;
       if (msg && msg.type === 'state') {
+        var pageChanged = Boolean(
+          currentState &&
+          currentState.currentPage &&
+          msg.currentPage &&
+          currentState.currentPage.id !== msg.currentPage.id
+        );
+        if (isSwitching && (msg.lastNavId >= pendingNavId || pageChanged)) {
+          clearSwitchingState();
+        }
         render(msg);
       }
     };
@@ -1182,4 +1244,5 @@
     send({ type: 'request-state' });
   </script>
 </body>
+
 </html>

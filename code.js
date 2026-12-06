@@ -4,7 +4,7 @@
 const FULL_WIDTH = 280;
 const FULL_HEIGHT = 420;
 const MINI_WIDTH = 210;
-const MINI_HEIGHT = 40;
+const MINI_HEIGHT = 48;
 const MAX_HISTORY = 50;
 const MAX_RECENT = 20;
 const MAX_PINNED = 2;
@@ -20,6 +20,7 @@ let compactMode = false;
 
 let isNavigating = false;
 let pendingTargetPageId = null;
+let completedNavId = 0;
 let isReady = false;
 let isPersisting = false;
 let persistQueued = false;
@@ -261,6 +262,7 @@ function buildStatePayload(existingPageMap) {
 
   return {
     type: 'state',
+    lastNavId: completedNavId,
     compactMode: compactMode,
     currentPage: current
       ? {
@@ -284,7 +286,7 @@ function syncUI(existingPageMap) {
   figma.ui.postMessage(buildStatePayload(existingPageMap));
 }
 
-async function switchToPage(targetId, mode, existingPageMap) {
+async function switchToPage(targetId, mode, existingPageMap, navId) {
   if (isNavigating || !targetId) {
     return;
   }
@@ -294,11 +296,13 @@ async function switchToPage(targetId, mode, existingPageMap) {
 
   if (!targetPage) {
     figma.notify('That page no longer exists.');
+    if (navId) completedNavId = navId;
     syncUI(pageMap);
     return;
   }
 
   if (figma.currentPage && figma.currentPage.id === targetId) {
+    if (navId) completedNavId = navId;
     syncUI(pageMap);
     return;
   }
@@ -327,6 +331,7 @@ async function switchToPage(targetId, mode, existingPageMap) {
   } finally {
     isNavigating = false;
     pendingTargetPageId = null;
+    if (navId) completedNavId = navId;
     syncUI();
   }
 
@@ -386,15 +391,19 @@ figma.ui.onmessage = async function (msg) {
   }
 
   if (msg.type === 'go-primary') {
+    if (isNavigating) {
+      return;
+    }
     const pageMap = pruneState();
     const currentId = figma.currentPage ? figma.currentPage.id : null;
     const targetId = getPinnedTargetId(currentId) || getLastVisitedId(currentId);
     if (!targetId) {
       figma.notify('Switch to another page first to record history.');
+      if (msg.navId) completedNavId = msg.navId;
       syncUI(pageMap);
       return;
     }
-    await switchToPage(targetId, 'smart', pageMap);
+    await switchToPage(targetId, 'smart', pageMap, msg.navId);
     return;
   }
 
@@ -404,27 +413,38 @@ figma.ui.onmessage = async function (msg) {
   }
 
   if (msg.type === 'go-back') {
+    if (isNavigating) {
+      return;
+    }
     const pageMap = pruneState();
     if (historyIndex > 0) {
-      await switchToPage(history[historyIndex - 1], 'back', pageMap);
+      await switchToPage(history[historyIndex - 1], 'back', pageMap, msg.navId);
     } else {
+      if (msg.navId) completedNavId = msg.navId;
       syncUI(pageMap);
     }
     return;
   }
 
   if (msg.type === 'go-forward') {
+    if (isNavigating) {
+      return;
+    }
     const pageMap = pruneState();
     if (historyIndex >= 0 && historyIndex < history.length - 1) {
-      await switchToPage(history[historyIndex + 1], 'forward', pageMap);
+      await switchToPage(history[historyIndex + 1], 'forward', pageMap, msg.navId);
     } else {
+      if (msg.navId) completedNavId = msg.navId;
       syncUI(pageMap);
     }
     return;
   }
 
   if (msg.type === 'go-page' && msg.pageId) {
-    await switchToPage(msg.pageId, 'smart');
+    if (isNavigating) {
+      return;
+    }
+    await switchToPage(msg.pageId, 'smart', null, msg.navId);
     return;
   }
 
