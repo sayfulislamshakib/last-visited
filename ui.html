@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: var(--figma-color-bg, #ffffff);
+      --bg-secondary: var(--figma-color-bg-secondary, #f5f5f5);
+      --bg-hover: var(--figma-color-bg-hover, #ececec);
+      --bg-pressed: var(--figma-color-bg-pressed, #e2e2e2);
+      --bg-brand: var(--figma-color-bg-brand, #0d99ff);
+      --bg-brand-hover: var(--figma-color-bg-brand-hover, #007be5);
+      --bg-brand-tertiary: var(--figma-color-bg-brand-tertiary, rgba(13, 153, 255, 0.12));
+      --text: var(--figma-color-text, #1e1e1e);
+      --text-secondary: var(--figma-color-text-secondary, #6b6b6b);
+      --text-tertiary: var(--figma-color-text-tertiary, #999999);
+      --text-brand: var(--figma-color-text-brand, #0d99ff);
+      --text-onbrand: var(--figma-color-text-onbrand, #ffffff);
+      --border: var(--figma-color-border, #e6e6e6);
+      --border-brand: var(--figma-color-border-brand, #0d99ff);
+      --icon: var(--figma-color-icon, #333333);
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11px;
+      line-height: 16px;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    button:focus-visible {
+      box-shadow: 0 0 0 2px var(--bg-brand);
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    /* Full Layout */
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--icon);
+      transition: background 120ms ease;
+    }
+
+    .icon-btn:not(:disabled):hover {
+      background: var(--bg-hover);
+    }
+
+    .icon-btn:not(:disabled):active {
+      background: var(--bg-pressed);
+    }
+
+    .toolbar-meta {
+      font-size: 10px;
+      color: var(--text-tertiary);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    /* Hero Primary Button */
+    .hero-section {
+      padding: 9px 10px 7px;
+      flex-shrink: 0;
+    }
+
+    .hero-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+      text-align: left;
+      transition: background 120ms ease, transform 80ms ease;
+    }
+
+    .hero-btn:not(:disabled):hover {
+      background: var(--bg-brand-hover);
+    }
+
+    .hero-btn:not(:disabled):active {
+      transform: scale(0.99);
+    }
+
+    .hero-btn:disabled {
+      opacity: 1;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px dashed var(--border);
+    }
+
+    .hero-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-btn:disabled .hero-icon {
+      background: var(--bg-hover);
+      color: var(--text-tertiary);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.85;
+      line-height: 13px;
+    }
+
+    .hero-page {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kbd {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      color: var(--text-onbrand);
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-btn:disabled .kbd {
+      display: none;
+    }
+
+    /* Pinned 2-Page Section */
+    .pinned-section {
+      padding: 2px 10px 8px;
+      flex-shrink: 0;
+    }
+
+    .pinned-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 5px;
+    }
+
+    .pinned-badge {
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 99px;
+      background: var(--bg-brand-tertiary);
+      color: var(--text-brand);
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6px;
+    }
+
+    .pin-slot {
+      display: flex;
+      align-items: center;
+      height: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      overflow: hidden;
+      min-width: 0;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .pin-slot.active {
+      border-color: var(--border-brand);
+      background: var(--bg-brand-tertiary);
+    }
+
+    .pin-slot.empty {
+      border-style: dashed;
+      background: transparent;
+    }
+
+    .pin-slot-main {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 6px;
+      text-align: left;
+    }
+
+    .pin-slot:not(.empty) .pin-slot-main:hover {
+      background: var(--bg-hover);
+    }
+
+    .pin-slot.active .pin-slot-main {
+      cursor: default;
+    }
+
+    .pin-slot.active .pin-slot-main:hover {
+      background: transparent;
+    }
+
+    .pin-slot-name {
+      flex: 1;
+      min-width: 0;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-slot.active .pin-slot-name {
+      color: var(--text-brand);
+      font-weight: 600;
+    }
+
+    .pin-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    .pin-slot.active .pin-dot {
+      background: var(--bg-brand);
+    }
+
+    .pin-slot-remove {
+      width: 22px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+      transition: background 100ms ease, color 100ms ease;
+    }
+
+    .pin-slot-remove:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .pin-slot-add {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      font-size: 10px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-slot-add:not(:disabled):hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .pin-slot-add:disabled {
+      opacity: 0.55;
+      color: var(--text-tertiary);
+    }
+
+    /* Current Page Indicator */
+    .current-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 10px 7px;
+      padding: 4px 5px 4px 8px;
+      border-radius: var(--radius);
+      background: var(--bg-secondary);
+      flex-shrink: 0;
+    }
+
+    .current-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bg-brand);
+      flex-shrink: 0;
+    }
+
+    .current-label {
+      color: var(--text-tertiary);
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    .current-name {
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pin-icon-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+      transition: background 100ms ease, color 100ms ease, opacity 100ms ease;
+    }
+
+    .pin-icon-btn:not(:disabled):hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .pin-icon-btn.pinned {
+      color: var(--text-brand);
+    }
+
+    /* Recent Pages List */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 12px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .text-btn {
+      font-size: 10px;
+      color: var(--text-secondary);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .text-btn:not(:disabled):hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .recent-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2px 6px 6px;
+    }
+
+    .recent-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .recent-list::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .recent-row {
+      display: flex;
+      align-items: center;
+      border-radius: var(--radius);
+      transition: background 100ms ease;
+    }
+
+    .recent-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .recent-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 4px 6px 7px;
+      text-align: left;
+    }
+
+    .item-index {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--bg-secondary);
+      color: var(--text-tertiary);
+      font-size: 9px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-row:hover .item-index {
+      background: var(--bg-brand);
+      color: var(--text-onbrand);
+    }
+
+    .item-name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .item-time {
+      font-size: 10px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .recent-pin-btn,
+    .recent-pin-btn:disabled {
+      margin-right: 4px;
+      opacity: 0;
+    }
+
+    .recent-row:hover .recent-pin-btn:not(:disabled),
+    .recent-pin-btn.pinned,
+    .recent-pin-btn:focus-visible {
+      opacity: 1;
+    }
+
+    .recent-row:hover .recent-pin-btn:disabled {
+      opacity: 0.3;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 18px;
+      color: var(--text-tertiary);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--text-tertiary);
+      flex-shrink: 0;
+    }
+
+    /* Compact / Mini Bar Mode (210x40) */
+    .mini-bar {
+      display: none;
+      align-items: center;
+      height: 100%;
+      padding: 0 5px;
+      gap: 3px;
+    }
+
+    .mini-bar .icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-last-btn {
+      flex: 1;
+      min-width: 0;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 7px;
+      border-radius: 5px;
+      background: var(--bg-secondary);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 500;
+      text-align: left;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .mini-last-btn:not(:disabled):hover {
+      background: var(--bg-hover);
+    }
+
+    .mini-last-btn:not(:disabled):active {
+      background: var(--bg-pressed);
+    }
+
+    .mini-last-btn:disabled {
+      opacity: 0.55;
+      background: var(--bg-secondary);
+      color: var(--text-tertiary);
+      border-color: transparent;
+    }
+
+    .mini-last-name {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.loading .app,
+    body.loading .mini-bar,
+    body.compact .app {
+      display: none;
+    }
+
+    body.compact .mini-bar {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="loading">
+  <!-- Full View -->
+  <div class="app">
+    <div class="toolbar">
+      <div class="nav-group">
+        <button id="btn-back" class="icon-btn" title="Back (Alt + Left)" aria-label="Go Back" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="btn-forward" class="icon-btn" title="Forward (Alt + Right)" aria-label="Go Forward" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <span id="history-meta" class="toolbar-meta"></span>
+      </div>
+
+      <button id="btn-compact" class="icon-btn" title="Mini bar mode (M)" aria-label="Switch to mini bar">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M3 10.5H13M5.5 6.5L8 9L10.5 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="hero-section">
+      <button id="btn-last" class="hero-btn" disabled>
+        <span class="hero-icon" aria-hidden="true">
+          <svg id="hero-icon-back" width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5C13.5 11.6 12.99 12.58 12.2 13.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg id="hero-icon-pin" width="14" height="14" viewBox="0 0 16 16" fill="none" style="display:none">
+            <path d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="hero-text">
+          <span class="hero-label" id="hero-label">Last visited page</span>
+          <span class="hero-page" id="hero-page">No previous page yet</span>
+        </span>
+        <span class="kbd">Space</span>
+      </button>
+    </div>
+
+    <div class="pinned-section">
+      <div class="pinned-header">
+        <span class="section-title" id="pinned-title">Pinned Pages (0/2)</span>
+        <span class="pinned-badge" id="pinned-badge" style="display:none">Pair active</span>
+      </div>
+      <div class="pinned-grid" id="pinned-grid"></div>
+    </div>
+
+    <div class="current-bar">
+      <span class="current-dot"></span>
+      <span class="current-label">Now</span>
+      <span class="current-name" id="current-name">Loading...</span>
+      <button id="btn-pin-current" class="pin-icon-btn" title="Pin current page" aria-label="Pin current page" disabled></button>
+    </div>
+
+    <div class="section-header">
+      <span class="section-title" id="recent-title">Recent Pages</span>
+      <button id="btn-clear" class="text-btn" disabled>Clear</button>
+    </div>
+
+    <div class="recent-list" id="recent-list"></div>
+
+    <div class="footer">
+      <span>Pin 2 pages to toggle between them</span>
+      <span>M mini</span>
+    </div>
+  </div>
+
+  <!-- Compact / Mini Bar View -->
+  <div class="mini-bar">
+    <button id="mini-back" class="icon-btn" title="Back (Alt + Left)" aria-label="Go Back" disabled>
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path d="M9.5 3.5L5 8L9.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="mini-forward" class="icon-btn" title="Forward (Alt + Right)" aria-label="Go Forward" disabled>
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path d="M6.5 3.5L11 8L6.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="mini-last" class="mini-last-btn" disabled>
+      <svg id="mini-icon-back" width="11" height="11" viewBox="0 0 16 16" fill="none" style="flex-shrink:0">
+        <path d="M5.5 4L2.5 7L5.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M3 7H10C11.933 7 13.5 8.567 13.5 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <svg id="mini-icon-pin" width="11" height="11" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;display:none">
+        <path d="M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z" fill="currentColor"/>
+      </svg>
+      <span class="mini-last-name" id="mini-last-name">No previous page</span>
+    </button>
+    <button id="mini-expand" class="icon-btn" title="Expand panel (M)" aria-label="Expand panel">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+        <path d="M3 5.5H13M5.5 9.5L8 7L10.5 9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    var currentState = null;
+    var lastRenderSignature = '';
+    var isPointerDown = false;
+    var deferredState = null;
+    var pointerResetTimer = null;
+    var lastRefreshAt = 0;
+
+    var btnBack = document.getElementById('btn-back');
+    var btnForward = document.getElementById('btn-forward');
+    var btnCompact = document.getElementById('btn-compact');
+    var btnLast = document.getElementById('btn-last');
+    var btnClear = document.getElementById('btn-clear');
+    var btnPinCurrent = document.getElementById('btn-pin-current');
+
+    var miniBack = document.getElementById('mini-back');
+    var miniForward = document.getElementById('mini-forward');
+    var miniLast = document.getElementById('mini-last');
+    var miniLastName = document.getElementById('mini-last-name');
+    var miniExpand = document.getElementById('mini-expand');
+
+    var heroIconBack = document.getElementById('hero-icon-back');
+    var heroIconPin = document.getElementById('hero-icon-pin');
+    var miniIconBack = document.getElementById('mini-icon-back');
+    var miniIconPin = document.getElementById('mini-icon-pin');
+
+    var historyMeta = document.getElementById('history-meta');
+    var heroLabel = document.getElementById('hero-label');
+    var heroPage = document.getElementById('hero-page');
+    var pinnedTitle = document.getElementById('pinned-title');
+    var pinnedBadge = document.getElementById('pinned-badge');
+    var pinnedGrid = document.getElementById('pinned-grid');
+    var currentName = document.getElementById('current-name');
+    var recentTitle = document.getElementById('recent-title');
+    var recentList = document.getElementById('recent-list');
+
+    function send(msg) {
+      parent.postMessage({ pluginMessage: msg }, '*');
+    }
+
+    var PIN_SVG_FILLED = buildPinSvg(true);
+    var PIN_SVG_OUTLINE = buildPinSvg(false);
+    var CLOSE_SVG = buildCloseSvg();
+
+    function buildPinSvg(isFilled) {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '12');
+      svg.setAttribute('height', '12');
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('fill', 'none');
+
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M9.8 2.8L13.2 6.2L11.8 7.6L10.7 6.8L8.2 9.3L8.8 11.4L7.7 12.5L6 10.8L2.5 13.5L5.2 10L3.5 8.3L4.6 7.2L6.7 7.8L9.2 5.3L8.4 4.2L9.8 2.8Z');
+      if (isFilled) {
+        path.setAttribute('fill', 'currentColor');
+      } else {
+        path.setAttribute('stroke', 'currentColor');
+        path.setAttribute('stroke-width', '1.2');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.setAttribute('fill', 'none');
+      }
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function buildCloseSvg() {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '10');
+      svg.setAttribute('height', '10');
+      svg.setAttribute('viewBox', '0 0 12 12');
+      svg.setAttribute('fill', 'none');
+
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M3 3L9 9M9 3L3 9');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.4');
+      path.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function createPinSvg(isFilled) {
+      return (isFilled ? PIN_SVG_FILLED : PIN_SVG_OUTLINE).cloneNode(true);
+    }
+
+    function createCloseSvg() {
+      return CLOSE_SVG.cloneNode(true);
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      var diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 10) return 'just now';
+      if (diffSec < 60) return diffSec + 's ago';
+      var diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return diffMin + 'm ago';
+      var diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return diffHr + 'h ago';
+      return Math.floor(diffHr / 24) + 'd ago';
+    }
+
+    function updateRelativeTimesInPlace() {
+      var timeNodes = recentList.querySelectorAll('.item-time[data-ts]');
+      for (var i = 0; i < timeNodes.length; i++) {
+        var ts = parseInt(timeNodes[i].getAttribute('data-ts'), 10);
+        if (!isNaN(ts)) {
+          timeNodes[i].textContent = formatRelativeTime(ts);
+        }
+      }
+    }
+
+    function renderPinnedSlots(state) {
+      var pinned = state.pinnedPages || [];
+      var currentIsPinned = Boolean(state.currentPage && state.currentPage.isPinned);
+
+      pinnedTitle.textContent = 'Pinned Pages (' + pinned.length + '/2)';
+      pinnedBadge.style.display = pinned.length === 2 ? 'inline-block' : 'none';
+
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < 2; i++) {
+        var slot = document.createElement('div');
+        var item = pinned[i];
+
+        if (item) {
+          slot.className = 'pin-slot' + (item.isCurrent ? ' active' : '');
+
+          (function (pinnedItem) {
+            var mainBtn = document.createElement('button');
+            mainBtn.className = 'pin-slot-main';
+            mainBtn.title = pinnedItem.isCurrent
+              ? 'Currently on "' + pinnedItem.name + '"'
+              : 'Jump to pinned page "' + pinnedItem.name + '"';
+            mainBtn.onclick = function () {
+              if (!pinnedItem.isCurrent) {
+                send({ type: 'go-page', pageId: pinnedItem.id });
+              }
+            };
+
+            var dot = document.createElement('span');
+            dot.className = 'pin-dot';
+
+            var nameEl = document.createElement('span');
+            nameEl.className = 'pin-slot-name';
+            nameEl.textContent = pinnedItem.name;
+
+            mainBtn.appendChild(dot);
+            mainBtn.appendChild(nameEl);
+
+            var removeBtn = document.createElement('button');
+            removeBtn.className = 'pin-slot-remove';
+            removeBtn.title = 'Unpin "' + pinnedItem.name + '"';
+            removeBtn.setAttribute('aria-label', 'Unpin ' + pinnedItem.name);
+            removeBtn.appendChild(createCloseSvg());
+            removeBtn.onclick = function () {
+              send({ type: 'toggle-pin', pageId: pinnedItem.id });
+            };
+
+            slot.appendChild(mainBtn);
+            slot.appendChild(removeBtn);
+          })(item);
+        } else {
+          slot.className = 'pin-slot empty';
+          var addBtn = document.createElement('button');
+          addBtn.className = 'pin-slot-add';
+
+          if (i === pinned.length && !currentIsPinned && state.currentPage) {
+            var currentId = state.currentPage.id;
+            addBtn.textContent = '+ Pin current';
+            addBtn.title = 'Pin "' + state.currentPage.name + '"';
+            addBtn.onclick = function () {
+              send({ type: 'toggle-pin', pageId: currentId });
+            };
+          } else {
+            addBtn.disabled = true;
+            addBtn.textContent = i === 0 ? 'Pin 1st page' : 'Pin 2nd page';
+            addBtn.title = 'Switch to another page or click a pin icon below';
+          }
+
+          slot.appendChild(addBtn);
+        }
+
+        frag.appendChild(slot);
+      }
+
+      pinnedGrid.textContent = '';
+      pinnedGrid.appendChild(frag);
+    }
+
+    function render(state) {
+      if (!state) return;
+
+      var signature = JSON.stringify(state);
+      if (signature === lastRenderSignature) {
+        currentState = state;
+        if (!state.compactMode) {
+          updateRelativeTimesInPlace();
+        }
+        return;
+      }
+
+      if (isPointerDown && lastRenderSignature) {
+        deferredState = state;
+        return;
+      }
+
+      lastRenderSignature = signature;
+      currentState = state;
+
+      var isCompact = Boolean(state.compactMode);
+      var isPinnedPair = Boolean(state.pinnedTarget);
+      var backTitle = state.backPage
+        ? 'Back to "' + state.backPage.name + '" (Alt + Left)'
+        : 'No earlier page';
+      var forwardTitle = state.forwardPage
+        ? 'Forward to "' + state.forwardPage.name + '" (Alt + Right)'
+        : 'No forward page';
+
+      document.body.classList.remove('loading');
+      document.body.classList.toggle('compact', isCompact);
+
+      // In Mini Bar mode, only update the visible mini bar (skip hidden full-panel DOM rebuilds)
+      if (isCompact) {
+        miniBack.disabled = !state.backPage;
+        miniBack.title = backTitle;
+        miniForward.disabled = !state.forwardPage;
+        miniForward.title = forwardTitle;
+        miniIconBack.style.display = isPinnedPair ? 'none' : 'block';
+        miniIconPin.style.display = isPinnedPair ? 'block' : 'none';
+
+        if (isPinnedPair) {
+          miniLast.disabled = false;
+          miniLastName.textContent = state.pinnedTarget.name;
+          miniLast.title = 'Switch to pinned page "' + state.pinnedTarget.name + '"';
+        } else if (state.lastVisited) {
+          miniLast.disabled = false;
+          miniLastName.textContent = state.lastVisited.name;
+          miniLast.title = 'Jump to "' + state.lastVisited.name + '"';
+        } else {
+          miniLast.disabled = true;
+          miniLastName.textContent = 'Switch pages to track';
+          miniLast.title = 'Visit another page first';
+        }
+        return;
+      }
+
+      btnBack.disabled = !state.backPage;
+      btnBack.title = backTitle;
+      btnForward.disabled = !state.forwardPage;
+      btnForward.title = forwardTitle;
+
+      historyMeta.textContent = state.historyLength > 1
+        ? state.historyPosition + ' / ' + state.historyLength
+        : '';
+
+      var pinnedCount = (state.pinnedPages || []).length;
+      if (state.currentPage) {
+        currentName.textContent = state.currentPage.name;
+        currentName.title = state.currentPage.name;
+        btnPinCurrent.textContent = '';
+        btnPinCurrent.appendChild(createPinSvg(state.currentPage.isPinned));
+        btnPinCurrent.classList.toggle('pinned', Boolean(state.currentPage.isPinned));
+        btnPinCurrent.disabled = !state.currentPage.isPinned && pinnedCount >= 2;
+        btnPinCurrent.title = state.currentPage.isPinned
+          ? 'Unpin "' + state.currentPage.name + '"'
+          : (pinnedCount >= 2 ? 'Max 2 pages pinned' : 'Pin "' + state.currentPage.name + '"');
+      } else {
+        currentName.textContent = 'Unknown page';
+        btnPinCurrent.disabled = true;
+      }
+
+      heroIconBack.style.display = isPinnedPair ? 'none' : 'block';
+      heroIconPin.style.display = isPinnedPair ? 'block' : 'none';
+
+      if (isPinnedPair) {
+        btnLast.disabled = false;
+        heroLabel.textContent = 'Pinned pair \u00B7 switch to';
+        heroPage.textContent = state.pinnedTarget.name;
+        btnLast.title = 'Switch to pinned page "' + state.pinnedTarget.name + '" (Space / Enter)';
+      } else if (state.lastVisited) {
+        btnLast.disabled = false;
+        heroLabel.textContent = 'Back to last visited';
+        heroPage.textContent = state.lastVisited.name;
+        btnLast.title = 'Jump to "' + state.lastVisited.name + '" (Space / Enter)';
+      } else {
+        btnLast.disabled = true;
+        heroLabel.textContent = 'Last visited page';
+        heroPage.textContent = 'Switch pages to start tracking';
+        btnLast.title = 'Visit another page first';
+      }
+
+      renderPinnedSlots(state);
+
+      var items = state.recentPages || [];
+      btnClear.disabled = items.length === 0;
+      recentTitle.textContent = items.length > 0
+        ? 'Recent Pages (' + items.length + ')'
+        : 'Recent Pages';
+
+      if (items.length === 0) {
+        recentList.textContent = '';
+        var empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Navigate between pages in Figma and your recent history will appear here.';
+        recentList.appendChild(empty);
+        return;
+      }
+
+      var listFrag = document.createDocumentFragment();
+      for (var i = 0; i < items.length; i++) {
+        (function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'recent-row';
+
+          var mainBtn = document.createElement('button');
+          mainBtn.className = 'recent-main';
+          mainBtn.title = 'Jump to "' + item.name + '"' + (idx < 9 ? ' (Press ' + (idx + 1) + ')' : '');
+          mainBtn.onclick = function () {
+            send({ type: 'go-page', pageId: item.id });
+          };
+
+          var badge = document.createElement('span');
+          badge.className = 'item-index';
+          badge.textContent = idx < 9 ? String(idx + 1) : '\u2022';
+
+          var nameEl = document.createElement('span');
+          nameEl.className = 'item-name';
+          nameEl.textContent = item.name;
+
+          var timeEl = document.createElement('span');
+          timeEl.className = 'item-time';
+          if (idx === 0) {
+            timeEl.textContent = 'Last';
+          } else {
+            if (item.visitedAt) {
+              timeEl.setAttribute('data-ts', String(item.visitedAt));
+            }
+            timeEl.textContent = formatRelativeTime(item.visitedAt);
+          }
+
+          mainBtn.appendChild(badge);
+          mainBtn.appendChild(nameEl);
+          mainBtn.appendChild(timeEl);
+
+          var pinBtn = document.createElement('button');
+          pinBtn.className = 'pin-icon-btn recent-pin-btn' + (item.isPinned ? ' pinned' : '');
+          pinBtn.disabled = !item.isPinned && pinnedCount >= 2;
+          pinBtn.title = item.isPinned
+            ? 'Unpin "' + item.name + '"'
+            : (pinnedCount >= 2 ? 'Max 2 pages pinned' : 'Pin "' + item.name + '"');
+          pinBtn.setAttribute('aria-label', pinBtn.title);
+          pinBtn.appendChild(createPinSvg(item.isPinned));
+          pinBtn.onclick = function () {
+            send({ type: 'toggle-pin', pageId: item.id });
+          };
+
+          row.appendChild(mainBtn);
+          row.appendChild(pinBtn);
+          listFrag.appendChild(row);
+        })(items[i], i);
+      }
+
+      recentList.textContent = '';
+      recentList.appendChild(listFrag);
+    }
+
+    function requestRefresh(force) {
+      var now = Date.now();
+      if (!force && now - lastRefreshAt < 1000) {
+        return;
+      }
+      lastRefreshAt = now;
+      send({ type: 'request-state' });
+    }
+
+    function releasePointerAndFlush() {
+      isPointerDown = false;
+      if (pointerResetTimer) {
+        clearTimeout(pointerResetTimer);
+        pointerResetTimer = null;
+      }
+      if (deferredState) {
+        var next = deferredState;
+        deferredState = null;
+        setTimeout(function () {
+          render(next);
+        }, 0);
+      }
+    }
+
+    btnBack.onclick = function () { send({ type: 'go-back' }); };
+    miniBack.onclick = function () { send({ type: 'go-back' }); };
+    btnForward.onclick = function () { send({ type: 'go-forward' }); };
+    miniForward.onclick = function () { send({ type: 'go-forward' }); };
+    btnLast.onclick = function () { send({ type: 'go-primary' }); };
+    miniLast.onclick = function () { send({ type: 'go-primary' }); };
+    btnClear.onclick = function () { send({ type: 'clear-history' }); };
+
+    btnPinCurrent.onclick = function () {
+      if (currentState && currentState.currentPage) {
+        send({ type: 'toggle-pin', pageId: currentState.currentPage.id });
+      }
+    };
+
+    btnCompact.onclick = function () {
+      btnCompact.blur();
+      send({ type: 'toggle-compact' });
+    };
+    miniExpand.onclick = function () {
+      miniExpand.blur();
+      send({ type: 'toggle-compact' });
+    };
+
+    window.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.repeat) {
+        return;
+      }
+
+      if ((e.altKey && e.key === 'ArrowLeft') || (!e.altKey && (e.key === '[' || e.key === 'Backspace'))) {
+        e.preventDefault();
+        send({ type: 'go-back' });
+        return;
+      }
+
+      if ((e.altKey && e.key === 'ArrowRight') || (!e.altKey && e.key === ']')) {
+        e.preventDefault();
+        send({ type: 'go-forward' });
+        return;
+      }
+
+      if (!e.altKey && (e.key === 'm' || e.key === 'M')) {
+        e.preventDefault();
+        send({ type: 'toggle-compact' });
+        return;
+      }
+
+      if (!e.altKey && (e.key === ' ' || e.key === 'Enter')) {
+        var active = document.activeElement;
+        var isHiddenOrBody = !active || active === document.body || active.offsetParent === null || active.disabled;
+        if (isHiddenOrBody || active === btnLast || active === miniLast) {
+          e.preventDefault();
+          send({ type: 'go-primary' });
+          return;
+        }
+      }
+
+      if (!e.altKey && e.key >= '1' && e.key <= '9') {
+        if (currentState && !currentState.compactMode && currentState.recentPages) {
+          var idx = parseInt(e.key, 10) - 1;
+          if (currentState.recentPages[idx]) {
+            e.preventDefault();
+            send({ type: 'go-page', pageId: currentState.recentPages[idx].id });
+          }
+        }
+      }
+    });
+
+    document.addEventListener('mousedown', function () {
+      isPointerDown = true;
+      if (pointerResetTimer) {
+        clearTimeout(pointerResetTimer);
+      }
+      pointerResetTimer = setTimeout(releasePointerAndFlush, 500);
+    }, true);
+
+    window.addEventListener('mouseup', releasePointerAndFlush, true);
+    window.addEventListener('blur', releasePointerAndFlush);
+    window.addEventListener('focus', function () { requestRefresh(true); });
+    document.addEventListener('mouseenter', function () { requestRefresh(false); });
+
+    setInterval(function () {
+      if (currentState && !currentState.compactMode) {
+        updateRelativeTimesInPlace();
+      }
+    }, 30000);
+
+    window.onmessage = function (event) {
+      var msg = event.data && event.data.pluginMessage;
+      if (msg && msg.type === 'state') {
+        render(msg);
+      }
+    };
+
+    send({ type: 'request-state' });
+  </script>
+</body>
+</html>
